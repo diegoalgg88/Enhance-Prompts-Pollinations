@@ -63,46 +63,68 @@ Este script se encargará de:
 
 El proyecto está organizado en varios directorios y módulos para mantener el código limpio y escalable.
 
--   `setup.py`: Script en la raíz del proyecto que automatiza la creación de un entorno virtual (`.venv`) y la instalación de las dependencias necesarias.
--   `run.bat`: Archivo ejecutable de Windows en la raíz que inicia la aplicación con privilegios de administrador y utilizando el entorno virtual correcto.
--   `logs/`: Directorio en la raíz que almacena los logs de ejecución de la aplicación.
--   `project/`: Contiene todo el código fuente de la aplicación.
-    -   `main.py`: Punto de entrada principal que inicia la aplicación.
-    -   `requirements.txt`: Lista de las librerías de Python necesarias.
-    -   `config/`: Módulo encargado de la configuración.
-        -   `config.ini`: Define la configuración de la API y la aplicación (URL, timeouts, dimensiones de la ventana).
-        -   `prompts.json`: Archivo clave que permite definir dinámicamente las categorías y los prompts de mejora que aparecen en la interfaz.
-    -   `core/`: Contiene la lógica principal de la aplicación.
-        -   `gui.py`: Define toda la estructura, diseño y comportamiento de la interfaz gráfica de usuario (GUI) con Tkinter.
-        -   `api_client.py`: Gestiona la comunicación segura con la API de Pollinations.ai.
-    -   `utils/`: Módulo para utilidades transversales.
-        -   `logger.py`: Configura el sistema de logging para registrar eventos y errores.
-    -   `docs/`: Documentación adicional del proyecto.
+-   `.env`: Archivo con variables de entorno (API tokens) - **NO se incluye en el repositorio**
+-   `.env.example`: Template para configurar las variables de entorno
+-   `.gitignore`: Archivos y directorios ignorados por Git (seguridad y limpieza)
+-   `setup.py`: Script que automatiza la creación del entorno virtual y instalación de dependencias
+-   `run.bat`: Script ejecutable para Windows que inicia la aplicación con privilegios de administrador
+-   `main.py`: Punto de entrada principal que inicia la aplicación
+-   `requirements.txt`: Lista de las librerías de Python necesarias
+-   `config.ini`: Configuración general de la aplicación (API, interfaz, seguridad)
+-   `clean_python_cache_simple.py`: Utilidad para limpiar cache de Python
+-   `config/`: Módulo de configuración
+    -   `config_manager.py`: Gestiona la configuración de la aplicación
+    -   `prompts.json`: Archivo JSON que define dinámicamente las categorías de prompts
+-   `core/`: Lógica principal de la aplicación
+    -   `api_client.py`: Cliente seguro para la comunicación con la API de Pollinations.ai
+    -   `gui.py`: Interfaz gráfica de usuario completa con Tkinter
+-   `utils/`: Utilidades transversales
+    -   `logger.py`: Sistema de logging para eventos y errores
+    -   `preset_manager.py`: Gestión de presets de usuario
+    -   `prompt_history.py`: Gestión del historial de prompts
+-   `tests/`: Suite de pruebas completa
+    -   `test_comprehensive.py`: Pruebas integrales
+    -   `test_unit.py`: Pruebas unitarias
+    -   `verify_presets.py`: Verificación de presets
+    -   `verify_skills.py`: Verificación de skills
+-   `.docs/`: Documentación completa del proyecto
+-   `logs/`: Directorio para logs (creado dinámicamente)
 
-A continuación, se muestra una representación gráfica de la estructura:
+A continuación, se muestra una representación gráfica de la estructura actual:
 
 ```
 Enhance_Prompt/
-├── .env                # (Debe ser creado por el usuario)
-├── run.bat             # Script de ejecución para Windows
-├── setup.py            # Script de configuración del entorno
-├── logs/               # Logs de la aplicación
-├── depreciated/        # Código antiguo (no utilizado)
-└── project/
-    ├── main.py         # Punto de entrada de la aplicación
-    ├── requirements.txt
-    ├── config/
-    │   ├── config.ini
-    │   └── prompts.json
-    ├── core/
-    │   ├── api_client.py
-    │   └── gui.py
-    ├── utils/
-    │   └── logger.py
-    ├── docs/
-    │   ├── CONTRIBUTING.md
-    │   └── LICENSE
-    └── tests/
+├── .env                    # Variables de entorno (ignorado por git)
+├── .env.example           # Template de configuración
+├── .gitignore             # Archivos ignorados
+├── run.bat                # Script de ejecución Windows
+├── setup.py               # Configuración del entorno
+├── README.md              # Documentación principal
+├── GUIA_DE_USO.md         # Guía de uso en español
+├── main.py                # Punto de entrada
+├── requirements.txt       # Dependencias Python
+├── config.ini             # Configuración aplicación
+├── clean_python_cache_simple.py  # Utilidad limpieza
+├── config/                # Configuración
+│   ├── __init__.py
+│   ├── config_manager.py
+│   └── prompts.json
+├── core/                  # Lógica principal
+│   ├── __init__.py
+│   ├── api_client.py
+│   └── gui.py
+├── utils/                 # Utilidades
+│   ├── __init__.py
+│   ├── logger.py
+│   ├── preset_manager.py
+│   └── prompt_history.py
+├── tests/                 # Pruebas
+│   ├── test_comprehensive.py
+│   ├── test_unit.py
+│   ├── verify_presets.py
+│   └── verify_skills.py
+├── .docs/                 # Documentación completa
+└── logs/                  # Logs (dinámico)
 ```
 
 ## Contribuciones
